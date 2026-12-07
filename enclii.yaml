@@ -70,9 +70,13 @@ spec:
     healthCheckTimeoutSeconds: 3
 
   domains:
+    # port: the Kubernetes Service port (80, infra/k8s/production/services.yaml),
+    # not the container port in runtime.port (8000). Enclii's tunnel route
+    # targets <service>.<ns>.svc:<port> and refuses a port the Service lacks.
     - name: asset-shells-api.madfam.io
       environment: production
       tlsEnabled: true
+      port: 80
 
   slo:
     availability: 99.5
@@ -134,9 +138,13 @@ spec:
     healthCheckTimeoutSeconds: 3
 
   domains:
+    # port: the Kubernetes Service port (80, infra/k8s/production/services.yaml),
+    # not the container port in runtime.port (8080). Enclii's tunnel route
+    # targets <service>.<ns>.svc:<port> and refuses a port the Service lacks.
     - name: asset-shells.madfam.io
       environment: production
       tlsEnabled: true
+      port: 80
 
   slo:
     availability: 99.5
