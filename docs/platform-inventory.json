@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "asset-shells",
+  "service": "asset-shells",
+  "owner": "asset-shells",
+  "coverage": "partial",
+  "source_revision": "a7f0c93a2210006287180c62dd288a4718f4eb6f",
+  "observed_at": "2026-12-09T13:18:28+00:00",
+  "capabilities": [
+    {
+      "id": "shell-directory",
+      "label": "Consultar representaciones de activos",
+      "job": "Enumerar las representaciones de activos disponibles para el contexto de lectura.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/a7f0c93a2210006287180c62dd288a4718f4eb6f/asset_shells/api_read.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /shells",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/a7f0c93a2210006287180c62dd288a4718f4eb6f/asset_shells/api_read.py"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
