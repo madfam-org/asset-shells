@@ -17,7 +17,7 @@
       "surfaces": [
         {
           "kind": "api",
-          "entry": "GET /shells",
+          "entry": "GET /api/v3.1/shells",
           "action": "read",
           "access": "platform_access",
           "observed": "source_reviewed",
