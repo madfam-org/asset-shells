@@ -4,16 +4,16 @@
   "service": "asset-shells",
   "owner": "asset-shells",
   "coverage": "partial",
-  "source_revision": "a7f0c93a2210006287180c62dd288a4718f4eb6f",
-  "observed_at": "2026-12-09T13:18:28+00:00",
+  "source_revision": "c4c2533f5b81aa1b22617aa31d7218da8e220e34",
+  "observed_at": "2026-12-28T07:51:36+00:00",
   "capabilities": [
     {
       "id": "shell-directory",
       "label": "Consultar representaciones de activos",
-      "job": "Enumerar las representaciones de activos disponibles para el contexto de lectura.",
+      "job": "Filtrar las representaciones visibles por identificador de activo o nombre corto y recorrer los resultados por páginas.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/a7f0c93a2210006287180c62dd288a4718f4eb6f/asset_shells/api_read.py",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L126-L137",
       "surfaces": [
         {
           "kind": "api",
@@ -21,7 +21,134 @@
           "action": "read",
           "access": "platform_access",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/a7f0c93a2210006287180c62dd288a4718f4eb6f/asset_shells/api_read.py"
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L126-L137"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "shell-detail",
+      "label": "Identificar el activo y sus submodelos",
+      "job": "Consultar una representación por su identificador, revisar los datos del activo y localizar sus submodelos vinculados.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L155-L159",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/shells/{aasIdentifier}",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L155-L159"
+        },
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/shells/{aasIdentifier}/asset-information",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L174-L185"
+        },
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/shells/{aasIdentifier}/submodel-refs",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L188-L202"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "submodel-data",
+      "label": "Leer los datos de un submodelo",
+      "job": "Consultar el submodelo, solo sus metadatos o solo sus valores para revisar los parámetros disponibles.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L377-L388",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/submodels/{submodelIdentifier}",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L377-L388"
+        },
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/submodels/{submodelIdentifier}/$metadata",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L391-L398"
+        },
+        {
+          "kind": "api",
+          "entry": "GET /api/v3.1/submodels/{submodelIdentifier}/$value",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_read.py#L401-L412"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "twin-relationships",
+      "label": "Rastrear relaciones entre activos",
+      "job": "Localizar las piezas de un ensamble o los ensambles que usan una pieza. Limitar el recorrido por profundidad y tipo de relación.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L53-L68",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /madfam/v1/graph",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L53-L68"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "type-projections",
+      "label": "Consultar el historial de proyecciones",
+      "job": "Identificar las versiones guardadas de un activo de tipo y la proyección vigente en cada revisión.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L150-L162",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /madfam/v1/assets/{asset_id}/projections",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L150-L162"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "assembly-validation",
+      "label": "Revisar un ensamble guardado",
+      "job": "Comprobar el ensamble con las representaciones guardadas de sus componentes. Para un ensamble de tipo se puede elegir la revisión y la proyección.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L108-L126",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /madfam/v1/assemblies/{asset_id}/validation",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/asset-shells/blob/c4c2533f5b81aa1b22617aa31d7218da8e220e34/asset_shells/api_graph.py#L108-L126"
         }
       ],
       "offers": []
